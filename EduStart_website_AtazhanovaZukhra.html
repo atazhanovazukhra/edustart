@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduStart — репетиторский центр</title>
+<style>
+:root{--navy:#172554;--blue:#4169e1;--sky:#eaf1ff;--ink:#1f2937;--muted:#64748b;--white:#fff;--orange:#ffb45b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#f7f9ff;line-height:1.55}
+header{background:var(--white);position:sticky;top:0;z-index:5;box-shadow:0 2px 14px #17255412}
+nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:800;font-size:24px;color:var(--navy)}.logo span{color:var(--blue)}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-weight:600;font-size:14px}
+.hero{background:linear-gradient(120deg,#172554,#4169e1);color:white;padding:76px 22px}
+.wrap{max-width:1120px;margin:auto}.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 18px}.hero p{font-size:18px;color:#e2eaff;max-width:610px}
+.hero-card{background:#ffffff18;border:1px solid #ffffff45;border-radius:22px;padding:28px}
+.hero-card strong{font-size:42px;display:block}.btn{display:inline-block;background:var(--orange);color:#172554;text-decoration:none;padding:13px 21px;border-radius:12px;font-weight:800;border:0;cursor:pointer}
+section{padding:64px 22px}.section-title{text-align:center;color:var(--navy);font-size:32px;margin:0 0 10px}.subtitle{text-align:center;color:var(--muted);margin:0 auto 32px;max-width:650px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border-radius:18px;padding:24px;box-shadow:0 8px 28px #1725540c;border:1px solid #e8edfa}
+.card h3{color:var(--navy);margin-top:0}.price{font-weight:800;color:var(--blue);font-size:20px}.tag{display:inline-block;background:var(--sky);color:var(--blue);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.panel{max-width:760px;margin:auto;background:white;border:1px solid #e5eaf6;border-radius:20px;padding:28px;box-shadow:0 8px 28px #1725540c}
+label{display:block;font-weight:700;margin:15px 0 6px}select,input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white}
+button{font:inherit}.question{padding:14px 0;border-bottom:1px solid #edf0f7}.question p{font-weight:700;margin:0 0 8px}.question label{font-weight:400;margin:7px 0}
+.result{margin-top:18px;padding:15px;background:#eaf1ff;border-radius:12px;color:#172554;display:none}
+footer{background:#172554;color:#dbe5ff;padding:30px 22px;text-align:center}
+@media(max-width:760px){nav{flex-wrap:wrap}nav a{margin:0 10px 0 0}.hero-grid,.cards{grid-template-columns:1fr}.hero{padding:55px 22px}section{padding:48px 18px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">Edu<span>Start</span></div><div><a href="#courses">Курсы</a><a href="#test">Тест</a><a href="#apply">Заявка</a></div></nav></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><span class="tag">Учись с уверенностью</span><h1>Твой путь к знаниям начинается здесь</h1>
+<p>EduStart — репетиторский центр, где помогают разобраться в сложных темах, подготовиться к экзаменам и уверенно двигаться к своим целям.</p>
+<a class="btn" href="#courses">Выбрать курс</a></div>
+<div class="hero-card"><strong>3 шага</strong><div>Выбери направление → пройди тест → оставь заявку</div><p>Индивидуальный подход и понятная программа обучения.</p></div>
+</div></section>
+<section id="courses"><div class="wrap"><h2 class="section-title">Наши курсы</h2><p class="subtitle">Выбери направление, которое соответствует твоим учебным целям.</p>
+<div class="cards">
+<div class="card"><span class="tag">Школьная программа</span><h3>Математика</h3><p>Разбор тем, решение задач и подготовка к контрольным.</p><div class="price">от 5 000 ₸ / занятие</div><button class="btn choose" data-course="Математика">Выбрать курс</button></div>
+<div class="card"><span class="tag">Языки</span><h3>Английский язык</h3><p>Грамматика, разговорная практика, чтение и словарный запас.</p><div class="price">от 5 000 ₸ / занятие</div><button class="btn choose" data-course="Английский язык">Выбрать курс</button></div>
+<div class="card"><span class="tag">Подготовка к экзаменам</span><h3>История</h3><p>Систематизация материала, даты, ключевые события и тесты.</p><div class="price">от 4 500 ₸ / занятие</div><button class="btn choose" data-course="История">Выбрать курс</button></div>
+</div></div></section>
+<section id="test" style="background:#eef3ff"><div class="wrap"><h2 class="section-title">Тест на определение уровня</h2><p class="subtitle">Ответь на три вопроса. Результат поможет ориентировочно определить стартовый уровень.</p>
+<div class="panel"><form id="levelForm">
+<div class="question"><p>1. Сколько будет 15 × 4?</p><label><input type="radio" name="q1" value="1" required> 60</label><label><input type="radio" name="q1" value="0"> 45</label><label><input type="radio" name="q1" value="0"> 55</label></div>
+<div class="question"><p>2. Выбери правильный вариант: “She ___ a student.”</p><label><input type="radio" name="q2" value="0" required> are</label><label><input type="radio" name="q2" value="1"> is</label><label><input type="radio" name="q2" value="0"> am</label></div>
+<div class="question"><p>3. В каком году Казахстан стал независимым?</p><label><input type="radio" name="q3" value="1" required> 1991</label><label><input type="radio" name="q3" value="0"> 1986</label><label><input type="radio" name="q3" value="0"> 1995</label></div>
+<button class="btn" type="submit">Узнать результат</button>
+</form><div class="result" id="testResult" role="status"></div><p style="font-size:13px;color:#64748b">Это демонстрационный тест по нескольким предметам, а не официальная диагностика знаний.</p></div></div></section>
+<section id="apply"><div class="wrap"><h2 class="section-title">Оставить заявку</h2><p class="subtitle">Заполни форму — администратор учебного центра сможет связаться с тобой.</p>
+<div class="panel"><form id="applicationForm">
+<label for="name">Имя</label><input id="name" name="name" required placeholder="Как к тебе обращаться">
+<label for="phone">Телефон</label><input id="phone" name="phone" type="tel" required placeholder="+7 (___) ___-__-__">
+<label for="course">Интересующий курс</label><select id="course" name="course" required><option value="">Выбери курс</option><option>Математика</option><option>Английский язык</option><option>История</option></select>
+<label for="level">Текущий уровень</label><select id="level" name="level"><option>Начальный</option><option>Средний</option><option>Продвинутый</option><option>Пока не знаю</option></select>
+<label for="message">Комментарий (необязательно)</label><textarea id="message" rows="3" placeholder="Например, цель обучения или удобное время"></textarea>
+<p style="font-size:12px;color:#64748b">Демонстрационная форма: данные не отправляются на сервер и не сохраняются.</p>
+<button class="btn" type="submit">Отправить заявку</button>
+</form><div class="result" id="applicationResult" role="status"></div></div></div></section>
+</main><footer><div class="wrap"><strong>EduStart — репетиторский центр</strong><br>Обучение, которое помогает раскрыть потенциал.<br><small>Демонстрационный учебный проект</small></div></footer>
+<script>
+document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('course').value=btn.dataset.course;document.getElementById('apply').scrollIntoView({behavior:'smooth'});}));
+document.getElementById('levelForm').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.target);const score=['q1','q2','q3'].reduce((s,k)=>s+Number(data.get(k)),0);let level=score===3?'Продвинутый стартовый результат':score===2?'Средний стартовый результат':'Начальный стартовый результат';const el=document.getElementById('testResult');el.style.display='block';el.textContent=`Правильных ответов: ${score} из 3. ${level}. Рекомендуем обсудить результат с преподавателем.`;});
+document.getElementById('applicationForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('name').value.trim();const course=document.getElementById('course').value;const el=document.getElementById('applicationResult');el.style.display='block';el.textContent=`Спасибо, ${name}! Заявка на курс «${course}» заполнена. Это демонстрация: форма не отправляет данные на сервер.`;e.target.reset();});
+</script></body></html>
